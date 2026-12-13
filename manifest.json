@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "zaneramseygp.health",
   "name": "System Health",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "ZaneRamseyGP",
   "description": "On-demand disk, memory, thermal, battery and service checks",
   "kinds": ["bar-widget"],

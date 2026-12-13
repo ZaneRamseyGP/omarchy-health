@@ -4,4 +4,16 @@ An on-demand Omarchy bar widget. Click the heart to sample root space, memory us
 
 Install with `omarchy plugin add https://github.com/ZaneRamseyGP/omarchy-health.git --enable --section right`. The plugin uses Python 3 and systemctl. No elevated access is required.
 
-A dash means the system lacks a readable sensor or service. Temperature is the highest supported CPU sensor. The throttle count is the highest per-core count since boot, not a current alert. Battery health is the lowest available full-to-design capacity ratio. Memory pressure is the ten-second PSI “some” average. The low-space warning appears below 10 GiB free on the root filesystem.
+A dash means the reading is unavailable. Missing disk readings leave the low-space warning off. The chart skips missing memory samples.
+
+| Reading | Meaning |
+| --- | --- |
+| Root space free | Space available on `/`. The icon warns below 10 GiB. |
+| Memory used | Percentage calculated from `MemAvailable` and `MemTotal` in `/proc/meminfo`. |
+| Memory stalls | Linux PSI “some” average over ten seconds. |
+| CPU temperature | Highest reading among supported CPU sensors. |
+| Peak core throttle count | Highest per-core count since boot. It includes past events. |
+| Battery health | Lowest available full-to-design capacity ratio. |
+| Failed services | Counts from the system and user instances of systemd. |
+
+Run `python3 -m unittest` in the checkout to test the sampler and translation catalogs.

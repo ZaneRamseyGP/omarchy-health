@@ -30,6 +30,33 @@ def failed(scope):
     return None
 
 
+def memory_used():
+  lines = (value(Path("/proc/meminfo"), str) or "").splitlines()
+  mem = {}
+  for line in lines:
+    parts = line.split()
+    if len(parts) >= 2 and parts[0] in ("MemTotal:", "MemAvailable:") and parts[1].isdecimal():
+      mem[parts[0]] = int(parts[1])
+  total = mem.get("MemTotal:", 0)
+  available = mem.get("MemAvailable:")
+  if total and available is not None and available <= total:
+    return round(100 * (1 - available / total))
+  return None
+
+
+def memory_pressure():
+  lines = (value(Path("/proc/pressure/memory"), str) or "").splitlines()
+  for line in lines:
+    if line.startswith("some "):
+      fields = dict(field.split("=", 1) for field in line.split() if "=" in field)
+      try:
+        pressure = float(fields["avg10"])
+        return pressure if 0 <= pressure <= 100 else None
+      except (KeyError, ValueError):
+        return None
+  return None
+
+
 def sample():
   hwmon = Path("/sys/class/hwmon")
   temps = [value(path) for chip in hwmon.glob("hwmon*")
@@ -39,11 +66,11 @@ def sample():
   batteries = [battery_health(p) for p in Path("/sys/class/power_supply").glob("*")
                if value(p / "type", str) == "Battery"]
   counts = [value(p, int) for p in Path("/sys/devices/system/cpu").glob("cpu*/thermal_throttle/core_throttle_count")]
-  mem = {line.split(":")[0]: int(line.split()[1]) for line in Path("/proc/meminfo").read_text().splitlines()}
-  pressure = value(Path("/proc/pressure/memory"), str)
-  return dict(free=round(shutil.disk_usage("/").free / 2**30, 2),
-    memory=round(100 * (1 - mem["MemAvailable"] / mem["MemTotal"])),
-    pressure=float(pressure.split("avg10=")[1].split()[0]) if pressure and "avg10=" in pressure else None,
+  try:
+    free = round(shutil.disk_usage("/").free / 2**30, 2)
+  except OSError:
+    free = None
+  return dict(free=free, memory=memory_used(), pressure=memory_pressure(),
     temp=round(peak / 1000) if peak is not None else None,
     throttle=max((n for n in counts if n is not None), default=None),
     battery=min((n for n in batteries if n is not None), default=None),

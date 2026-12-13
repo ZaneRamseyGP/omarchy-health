@@ -13,7 +13,7 @@ BarWidget {
   property bool failed: false
   property var readings: ({})
   property var samples: []
-  readonly property bool low: readings.free !== undefined && readings.free < 10
+  readonly property bool low: readings.free != null && readings.free < 10
   function close() { popupOpen = false }
   function refresh() { if (!probe.running) probe.running = true }
   onPopupOpenChanged: if (popupOpen) refresh()
@@ -27,7 +27,8 @@ BarWidget {
       onStreamFinished: {
         try {
           root.readings = JSON.parse(text)
-          root.samples = root.samples.concat([root.readings.memory]).slice(-24)
+          if (root.readings.memory != null)
+            root.samples = root.samples.concat([root.readings.memory]).slice(-24)
           root.failed = false
         } catch (e) { root.failed = true }
       }
