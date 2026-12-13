@@ -1,0 +1,14 @@
+{
+  "title": "Estado del sistema",
+  "free": "Espacio libre en /",
+  "memory": "Memoria en uso",
+  "pressure": "Espera por memoria · 10 s",
+  "temp": "Temperatura de CPU",
+  "throttle": "Máx. de límites térmicos",
+  "battery": "Salud de la batería",
+  "system": "Servicios del sistema fallidos",
+  "user": "Servicios de usuario fallidos",
+  "history": "Memoria · muestras recientes",
+  "error": "Error al actualizar los datos",
+  "low": "Poco espacio en /"
+}

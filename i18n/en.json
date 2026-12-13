@@ -1,0 +1,14 @@
+{
+  "title": "System health",
+  "free": "Root space free",
+  "memory": "Memory used",
+  "pressure": "Memory stalls · 10 s",
+  "temp": "CPU temperature",
+  "throttle": "Peak core throttle count",
+  "battery": "Battery health",
+  "system": "Failed system services",
+  "user": "Failed user services",
+  "history": "Memory · recent samples",
+  "error": "Could not refresh readings",
+  "low": "Low disk space on /"
+}

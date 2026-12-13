@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "zaneramseygp.health",
+  "name": "System Health",
+  "version": "0.1.0",
+  "author": "ZaneRamseyGP",
+  "description": "On-demand disk, memory, thermal, battery and service checks",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "BarWidget.qml"},
+  "barWidget": {"displayName":"System Health","category":"System","description":"On-demand system checks","allowMultiple":false,"defaultSection":"right"}
+}

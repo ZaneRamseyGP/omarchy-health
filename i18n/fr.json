@@ -1,0 +1,14 @@
+{
+  "title": "État du système",
+  "free": "Espace libre sur /",
+  "memory": "Mémoire utilisée",
+  "pressure": "Attente mémoire · 10 s",
+  "temp": "Température du CPU",
+  "throttle": "Bridages max. par cœur",
+  "battery": "État de la batterie",
+  "system": "Services système en échec",
+  "user": "Services utilisateur en échec",
+  "history": "Mémoire · derniers relevés",
+  "error": "Échec de la mise à jour",
+  "low": "Espace faible sur /"
+}
